@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% load bootstrap4 %}
+
+{% block body %}
+<!-- بخش بالای صفحه (برادکم) -->
+<div class="bradcam_area bradcam_bg_1">
+    <div class="container">
+        <div class="row">
+            <div class="col-xl-12">
+                <div class="bradcam_text">
+                    <h3>{{job}}</h3>  <!-- عنوان شغل -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--/ پایان بخش برادکم -->
+
+<!-- بخش جزئیات شغل -->
+<div class="job_details_area">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="apply_job_form white-bg">
+                    <h4>ثبت شغل جدید</h4>
+                    <form method="POST" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        {% bootstrap_form form %}
+                        {% buttons %}
+
+                        <button class="boxed-btn3 w-100" type="submit">ثبت شغل</button>
+                        {% endbuttons %}
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock body %}
